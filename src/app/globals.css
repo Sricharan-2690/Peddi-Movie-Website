@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+:root {
+  --black: #04030A;
+  --black2: #0A0808;
+  --black3: #100D0A;
+  --gold: #C8960C;
+  --gold-bright: #F0B429;
+  --gold-dim: #6B4E0A;
+  --ember: #C62828;
+  --ember-dim: #4A1010;
+  --dust: #D4B896;
+  --cream: #F0E6D0;
+  --text: #E2D4B8;
+  --text-dim: #7A6A52;
+}
+
+@theme inline {
+  --color-black: var(--black);
+  --color-black2: var(--black2);
+  --color-black3: var(--black3);
+  --color-gold: var(--gold);
+  --color-gold-bright: var(--gold-bright);
+  --color-gold-dim: var(--gold-dim);
+  --color-ember: var(--ember);
+  --color-ember-dim: var(--ember-dim);
+  --color-dust: var(--dust);
+  --color-cream: var(--cream);
+  --color-text: var(--text);
+  --color-text-dim: var(--text-dim);
+  
+  --font-cinzel-dec: var(--font-cinzel-dec);
+  --font-cinzel: var(--font-cinzel);
+  --font-rajdhani: var(--font-rajdhani);
+  --font-poppins: var(--font-poppins);
+  --font-noto-telugu: var(--font-noto-telugu);
+}
+
+body {
+  background-color: var(--black);
+  color: var(--text);
+  overflow-x: hidden;
+  position: relative;
+  /* hide native scrollbar for lenis smooth scroll feel */
+  -webkit-font-smoothing: antialiased;
+}
+
+body::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='noise'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/><feColorMatrix type='saturate' values='0'/></filter><rect width='200' height='200' filter='url(%23noise)' opacity='0.04'/></svg>");
+}
+
+::selection {
+  background: var(--gold-dim);
+  color: var(--cream);
+}
+
+.angled-btn {
+  clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+}
+
+.sepia-img {
+  filter: sepia(15%) contrast(1.1) brightness(0.9);
+}
+
+.parallax-bg {
+  transform: translateZ(0);
+  will-change: transform;
+}
